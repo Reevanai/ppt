@@ -1,0 +1,23 @@
+{
+  "name": "workplace-quality-measures",
+  "version": "1.0.0",
+  "description": "Chapter 14 Workplace Quality Measures: an interactive 3D presentation (CBSE Class X, IT Code 402)",
+  "scripts": {
+    "build": "python3 build.py"
+  },
+  "keywords": [],
+  "author": "Reevan",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/overpass": "^5.3.0",
+    "@fontsource/overpass-mono": "^5.3.0",
+    "@fontsource/urbanist": "^5.3.0",
+    "bot-avatars": "^0.2.2",
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "private": true
+}
