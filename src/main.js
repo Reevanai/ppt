@@ -434,6 +434,7 @@ function drawFx(dt) {
 // ---------- navigation ----------
 let cur = -1, busy = null;
 const counter = document.getElementById('count');
+const prevBtn = document.getElementById('prevbtn'), nextBtn = document.getElementById('nextbtn');
 const secLabel = document.getElementById('sec');
 const bar = document.getElementById('bar');
 const notesEl = document.getElementById('notes');
@@ -622,6 +623,7 @@ function go(n, instant = false) {
   }
 
   counter.textContent = String(n + 1).padStart(2, '0') + ' / ' + total;
+  prevBtn.disabled = n === 0;
   secLabel.textContent = sec.name;
   gsap.to(bar, { scaleX: (n + 1) / total, duration: 0.6, ease: 'power2.out' });
   notesEl.querySelector('p').textContent = SLIDES[n].note || '';
@@ -685,7 +687,7 @@ function onKey(e) {
   else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault?.(); go(cur - 1); }
   else if (k === 'Home') go(0);
   else if (k === 'End') go(total - 1);
-  else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (k === 'f' || k === 'F') toggleFull();
   else if (k === 'n' || k === 'N') document.body.classList.toggle('shownotes');
   else if (k === 'l' || k === 'L') { window.__lowChecked = true; setLow(!lowPower); }
   else if (k === 's' || k === 'S') document.body.classList.toggle('spot');
@@ -696,6 +698,13 @@ function onKey(e) {
 window.__deckKey = onKey;
 addEventListener('keydown', onKey);
 stage.addEventListener('click', (e) => { if (window.__skip) { window.__skip(); return; } if (e.clientX < innerWidth * 0.25) go(cur - 1); else if (cur === total - 1) runCredits(); else go(cur + 1); });
+// on-screen previous / next buttons (they never take keyboard focus, so Space can't double-advance)
+const navBtn = (dir) => (e) => { e.stopPropagation(); if (window.__skip) { window.__skip(); return; } if (dir < 0) go(cur - 1); else if (cur === total - 1) runCredits(); else go(cur + 1); };
+prevBtn.addEventListener('click', navBtn(-1)); nextBtn.addEventListener('click', navBtn(1));
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); }
+document.getElementById('fsbtn').addEventListener('click', (e) => { e.stopPropagation(); toggleFull(); });
+document.addEventListener('fullscreenchange', () => document.documentElement.classList.toggle('fs', !!document.fullscreenElement));
+{ const nb = document.getElementById('navbtns'); nb.addEventListener('mousedown', (e) => e.preventDefault()); nb.addEventListener('click', (e) => e.stopPropagation()); } // a click on the pill itself (or a disabled button) never reaches the stage's click-to-advance
 let tx = null;
 addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
 addEventListener('touchend', (e) => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); tx = null; });

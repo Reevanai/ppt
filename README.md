@@ -12,9 +12,9 @@ Download [`index.html`](index.html) and open it in Google Chrome. The 3D scenes,
 
 | Key | Action |
 | --- | --- |
-| → / Space / click | next |
-| ← | back |
-| F | fullscreen |
+| → / Space / click / › button | next |
+| ← / ‹ button | back |
+| F / fullscreen button | fullscreen |
 | N | notes on screen |
 | P | presenter window |
 | S | spotlight |
@@ -28,6 +28,10 @@ Download [`index.html`](index.html) and open it in Google Chrome. The 3D scenes,
 - 31 slides, each one a camera stop inside a single 3D office
 - Live demos: pH tester, AQI meter, 3D posture model, eye-level check and a 20-20-20 eye-break timer
 - Built with [Three.js](https://threejs.org) and [GSAP](https://gsap.com)
+
+## Hosting
+
+`vercel.json` tells Vercel to serve the prebuilt `index.html` as it is (no install or build step needed).
 
 ## Build from source
 
